@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Tu empresa está lista para implementar Oracle? — Marcelo Barcia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F7F5F0;
+    --surface: #FFFFFF;
+    --text: #1A1A18;
+    --muted: #6B6B65;
+    --border: #E2DFD8;
+    --accent: #1A3A2A;
+    --accent-light: #EAF2EC;
+    --accent-mid: #2D6A4A;
+    --warn: #7A3A10;
+    --warn-light: #FDF0E8;
+    --danger: #6B1A1A;
+    --danger-light: #FDF0F0;
+    --check: #2D6A4A;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  .hero {
+    background: var(--accent);
+    color: #fff;
+    padding: 56px 24px 48px;
+    text-align: center;
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #9FC4AD;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 400;
+    line-height: 1.2;
+    max-width: 600px;
+    margin: 0 auto 16px;
+  }
+
+  .hero p {
+    font-size: 15px;
+    color: #B8D4C4;
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  .progress-wrap {
+    margin-bottom: 32px;
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .progress-bar {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--accent-mid);
+    border-radius: 2px;
+    transition: width .4s ease;
+    width: 0%;
+  }
+
+  .questions { margin-bottom: 32px; }
+
+  .q-item {
+    display: flex;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    align-items: flex-start;
+    transition: opacity .15s;
+  }
+
+  .q-item:last-child { border-bottom: none; }
+  .q-item:hover { opacity: .85; }
+
+  .q-check {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    border-radius: 6px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .2s;
+    margin-top: 1px;
+  }
+
+  .q-check svg { display: none; }
+
+  .q-item.checked .q-check {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .q-item.checked .q-check svg { display: block; }
+
+  .q-body { flex: 1; }
+
+  .q-text {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .q-note {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .cta-btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: background .2s, transform .1s;
+    letter-spacing: .01em;
+  }
+
+  .cta-btn:hover { background: var(--accent-mid); }
+  .cta-btn:active { transform: scale(.99); }
+
+  .result {
+    display: none;
+    margin-top: 32px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .result.show { display: block; }
+
+  .result-header {
+    padding: 28px 28px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .result-score {
+    font-family: 'DM Serif Display', serif;
+    font-size: 52px;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .result-label {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .result-body {
+    padding: 24px 28px;
+    background: var(--surface);
+  }
+
+  .result-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+
+  .result-tip {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    padding: 14px 16px;
+    background: var(--bg);
+    border-radius: 8px;
+    border-left: 3px solid var(--border);
+  }
+
+  .result-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .share-btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    background: transparent;
+    transition: all .15s;
+  }
+
+  .share-btn:hover {
+    background: var(--accent-light);
+  }
+
+  .reset-btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    border: 1.5px solid var(--border);
+    color: var(--muted);
+    background: transparent;
+    transition: all .15s;
+  }
+
+  .reset-btn:hover { background: var(--bg); }
+
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .mini-bar {
+    flex: 1;
+    height: 6px;
+    background: rgba(255,255,255,.25);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .mini-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: rgba(255,255,255,.85);
+    transition: width .7s ease;
+    width: 0%;
+  }
+
+  .mini-pct {
+    font-size: 13px;
+    color: rgba(255,255,255,.75);
+    min-width: 36px;
+    text-align: right;
+  }
+
+  .footer {
+    text-align: center;
+    padding: 32px 24px;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+
+  .footer a {
+    color: var(--accent-mid);
+    text-decoration: none;
+  }
+
+  .copied-toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--accent);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    opacity: 0;
+    transition: all .3s;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .copied-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">Checklist · Marcelo Barcia</div>
+  <h1>¿Tu empresa está lista para implementar Oracle?</h1>
+  <p>10 preguntas clave. Marcá las que aplican hoy y recibí un diagnóstico honesto antes de arrancar.</p>
+</div>
+
+<div class="container">
+
+  <div class="progress-wrap">
+    <div class="progress-meta">
+      <span id="progress-count">0 de 10 respondidas</span>
+      <span id="progress-pct">0%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+  </div>
+
+  <div class="questions" id="questions">
+
+    <div class="q-item" onclick="toggle(this, 0)">
+      <div class="q-check">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+          <polyline points="2,6 5,9 10,3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="q-body">
+        <div class="q-text">Los procesos actuales están documentados y entendemos cómo funcionan hoy</div>
+        <div class="q-note">Sin esto, no hay nada que implementar — solo caos digitalizado</div>
+      </div>
+    </div>
+
+    <div class="q-item" onclick="toggle(this, 1)">
+      <div class="q-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="q-body">
+        <div class="q-text">Hay un sponsor ejecutivo comprometido con el proyecto, no solo un equipo técnico</div>
+        <div class="q-note">Sin respaldo de dirección, el cambio no ocurre</div>
+      </div>
+    </div>
+
+    <div class="q-item" onclick="toggle(this, 2)">
+      <div class="q-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="q-body">
+        <div class="q-text">El equipo clave tiene tiempo dedicado al proyecto, no solo "cuando pueda"</div>
+        <div class="q-note">Los proyectos que fracasan suelen tener equipos con el 10% de su tiempo</div>
+      </div>
+    </div>
+
+    <div class="q-item" onclick="toggle(this, 3)">
+      <div class="q-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="q-body">
+        <div class="q-text">La organización entiende que va a tener que cambiar procesos, no solo instalar software</div>
+        <div class="q-note">El mayor shock suele ser este</div>
+      </div>
+    </div>
+
+    <div class="q-item" onclick="toggle(this, 4)">
+      <div class="q-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="q-body">
+        <div class="q-text">Los datos maestros (clientes, proveedores, productos) están limpios o hay un plan para limpiarlos</div>
+        <div class="q-note">Datos sucios en Oracle = caos organizado</div>
+      </div>
+    </div>
+
+    <div class="q-item" onclick="toggle(this, 5)">
+      <div class="q-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="q-body">
+        <div class="q-text">Existe un plan de gestión del cambio y capacitación, no solo un plan técnico</div>
+        <div class="q-note">El go-live es cuando el trabajo real empieza</div>
+      </div>
+    </div>
+
+    <div class="q-item" onclick="toggle(this, 6)">
+      <div class="q-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="q-body">
+        <div class="q-text">El presupuesto contempla post-implementación, no solo el proyecto inicial</div>
+        <div class="q-note">El 30-40% del esfuerzo suele ocurrir después del go-live</div>
+      </div>
+    </div>
+
+    <div class="q-item" onclick="toggle(this, 7)">
+      <div class="q-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="q-body">
+        <div class="q-text">Hay claridad sobre qué módulos implementar primero y por qué</div>
+        <div class="q-note">Querer implementar todo junto es la receta para no terminar nada</div>
+      </div>
+    </div>
+
+    <div class="q-item" onclick="toggle(this, 8)">
+      <div class="q-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="q-body">
+        <div class="q-text">Los líderes de área están alineados — no solo IT o finanzas</div>
+        <div class="q-note">Si RRHH, operaciones o comercial no están convencidos, van a frenar el proyecto</div>
+      </div>
+    </div>
+
+    <div class="q-item" onclick="toggle(this, 9)">
+      <div class="q-check"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><polyline points="2,6 5,9 10,3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="q-body">
+        <div class="q-text">Existe un criterio claro de éxito: sabemos qué tiene que pasar para decir que el proyecto funcionó</div>
+        <div class="q-note">Sin esto, el proyecto nunca termina — o nunca empieza de verdad</div>
+      </div>
+    </div>
+
+  </div>
+
+  <button class="cta-btn" onclick="showResult()">Ver mi diagnóstico</button>
+
+  <div class="result" id="result">
+    <div class="result-header" id="result-header">
+      <div class="result-score" id="result-score"></div>
+      <div class="result-label" id="result-label"></div>
+      <div class="bar-row">
+        <div class="mini-bar"><div class="mini-fill" id="mini-fill"></div></div>
+        <div class="mini-pct" id="mini-pct"></div>
+      </div>
+    </div>
+    <div class="result-body">
+      <div class="result-desc" id="result-desc"></div>
+      <div class="result-tip" id="result-tip"></div>
+      <div class="result-actions">
+        <button class="share-btn" onclick="copyShare()">Copiar para compartir</button>
+        <button class="reset-btn" onclick="resetAll()">Reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Checklist por <a href="https://www.linkedin.com/in/marcelobarcia/" target="_blank">Marcelo Barcia</a> · Consultor Oracle &amp; Automatización
+</div>
+
+<div class="copied-toast" id="toast">Copiado al portapapeles</div>
+
+<script>
+  const state = new Array(10).fill(false);
+
+  function toggle(el, i) {
+    state[i] = !state[i];
+    el.classList.toggle('checked', state[i]);
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const count = state.filter(Boolean).length;
+    const pct = Math.round(count / 10 * 100);
+    document.getElementById('progress-count').textContent = count + ' de 10 respondidas';
+    document.getElementById('progress-pct').textContent = pct + '%';
+    document.getElementById('progress-fill').style.width = pct + '%';
+  }
+
+  function showResult() {
+    const score = state.filter(Boolean).length;
+    const pct = Math.round(score / 10 * 100);
+    const header = document.getElementById('result-header');
+
+    let label, desc, tip, bgColor, textColor;
+
+    if (score >= 8) {
+      label = 'Lista para arrancar';
+      desc = 'Tu organización tiene las bases para que una implementación Oracle sea exitosa. El riesgo principal ahora es la ejecución, no la preparación. Elegí bien al partner de implementación y mantené el ritmo después del go-live.';
+      tip = 'Atención especial a la gestión del cambio post go-live — es donde más proyectos bien preparados pierden momentum.';
+      bgColor = '#1A3A2A';
+      textColor = '#EAF2EC';
+    } else if (score >= 5) {
+      label = 'En zona de riesgo';
+      desc = 'Hay voluntad pero hay brechas que, si no se cierran antes de arrancar, van a aparecer en el peor momento: cuando el proyecto ya está en marcha y el costo de corregir es mucho mayor.';
+      const gaps = state.map((v,i) => v ? null : i+1).filter(Boolean);
+      tip = 'Puntos a resolver antes de arrancar: preguntas ' + gaps.join(', ') + '. No son bloqueos — son conversaciones que hay que tener ahora.';
+      bgColor = '#7A3A10';
+      textColor = '#FDF0E8';
+    } else {
+      label = 'No está lista todavía';
+      desc = 'Arrancar en este punto tiene alto riesgo de un proyecto que se extiende el doble de lo planificado, o que no genera los resultados esperados. Vale la pena tomarse el tiempo de preparar el terreno primero.';
+      tip = 'El primer paso no es elegir el módulo — es alinear a la organización sobre por qué están haciendo esto y qué tiene que cambiar.';
+      bgColor = '#6B1A1A';
+      textColor = '#FDF0F0';
+    }
+
+    header.style.background = bgColor;
+    header.style.color = textColor;
+    document.getElementById('result-score').textContent = score + '/10';
+    document.getElementById('result-label').textContent = label;
+    document.getElementById('mini-fill').style.width = pct + '%';
+    document.getElementById('mini-pct').textContent = pct + '%';
+    document.getElementById('result-desc').textContent = desc;
+    document.getElementById('result-tip').textContent = tip;
+
+    const result = document.getElementById('result');
+    result.classList.add('show');
+    setTimeout(() => result.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+  }
+
+  function copyShare() {
+    const score = state.filter(Boolean).length;
+    const labels = ['No está lista todavía','No está lista todavía','No está lista todavía','No está lista todavía','No está lista todavía','En zona de riesgo','En zona de riesgo','En zona de riesgo','Lista para arrancar','Lista para arrancar','Lista para arrancar'];
+    const text = `Hice el checklist de Oracle Readiness de Marcelo Barcia y saqué ${score}/10 — ${labels[score]}.\n\n¿Estás evaluando una implementación Oracle? Este checklist te ayuda a saber si tu empresa está realmente lista antes de arrancar.\n\nhttps://www.linkedin.com/in/marcelobarcia/`;
+    navigator.clipboard.writeText(text).then(() => showToast()).catch(() => {});
+  }
+
+  function showToast() {
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  function resetAll() {
+    state.fill(false);
+    document.querySelectorAll('.q-item').forEach(el => el.classList.remove('checked'));
+    document.getElementById('result').classList.remove('show');
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
